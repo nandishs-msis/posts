@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Confidential Medical Reporting</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Confidential Medical Reporting</h1>
+      <p>Template-driven reports for endoscopy, oral scan, echo, and more.</p>
+    </header>
+
+    <main>
+      <section class="card" id="authCard">
+        <h2>Login</h2>
+        <form id="loginForm">
+          <input id="loginEmail" type="email" placeholder="Email" required />
+          <input id="loginPassword" type="password" placeholder="Password" required />
+          <button type="submit">Sign In</button>
+        </form>
+        <small>Default admin: admin@hospital.local / Admin@123</small>
+      </section>
+
+      <section class="card hidden" id="dashboardCard">
+        <div class="row between">
+          <h2 id="welcome"></h2>
+          <button id="logoutBtn" class="secondary">Logout</button>
+        </div>
+
+        <div id="adminPanel" class="hidden">
+          <h3>Admin: Create Report Template</h3>
+          <form id="templateForm">
+            <input id="templateTitle" placeholder="Template title (e.g., Endoscopy Report)" required />
+            <input id="templateCategory" placeholder="Category (e.g., Gastroenterology)" required />
+            <textarea id="templateDescription" placeholder="Description"></textarea>
+
+            <div id="fieldsContainer"></div>
+            <button type="button" id="addFieldBtn" class="secondary">Add Field</button>
+            <button type="submit">Create Template</button>
+          </form>
+
+          <h3>Admin: Assign Template to Doctor/Staff</h3>
+          <form id="assignForm">
+            <select id="assignTemplate" required></select>
+            <select id="assignUsers" multiple required></select>
+            <button type="submit">Assign Selected Users</button>
+          </form>
+        </div>
+
+        <h3>Available Templates</h3>
+        <div id="templateList"></div>
+
+        <h3>Submit Medical Report</h3>
+        <form id="submissionForm">
+          <select id="submissionTemplate" required></select>
+          <input id="patientName" placeholder="Patient Name" required />
+          <input id="patientId" placeholder="Patient ID" required />
+          <div id="dynamicFields"></div>
+          <button type="submit">Submit Report</button>
+        </form>
+
+        <h3>Submitted Reports</h3>
+        <div id="submissionList"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
